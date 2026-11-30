@@ -29,7 +29,7 @@ namespace raindrops
 
         void drawStaffLines() const;
         void drawMeasure(const Measure&, float positionX) const;
-        void drawNote();
+        void drawNote(float positionX, const Note&) const;
         [[nodiscard]] bool isWithinView(float positionX) const;
     };
 }

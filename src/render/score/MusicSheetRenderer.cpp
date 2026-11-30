@@ -56,9 +56,19 @@ namespace raindrops
         m_renderer.drawLine(positionX, static_cast<float>(m_staff.getLine(11).getPositionY()),
                             positionX, static_cast<float>(m_staff.getLine(15).getPositionY()),
                             m_staffLineThickness, Colour::black);
+
+        //TODO: Make offset based on duration (e.g., 8th note, quarter etc). Sequential for testing for now.
+        float currentX = positionX + m_noteWidth;
+
+        for (const Note& note : measure.getNotes())
+        {
+            drawNote(currentX, note);
+            //TODO: Base this on the note's actual beat position.
+            currentX += m_noteWidth;
+        }
     }
 
-    void MusicSheetRenderer::drawNote()
+    void MusicSheetRenderer::drawNote(float positionX, const Note& note) const
     {
         //TODO
     }
