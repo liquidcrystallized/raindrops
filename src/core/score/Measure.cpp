@@ -30,4 +30,22 @@ namespace raindrops
     {
         m_notes.push_back(note);
     }
+
+    int Measure::getNumberOfStaves() const
+    {
+        return m_numberOfStaves;
+    }
+
+    void Measure::setNumberOfStaves(const int number)
+    {
+        if (number < 0)
+        {
+            // 1 is always(?) assumed to exist, https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/staves/
+            m_numberOfStaves = 1;
+        }
+        else
+        {
+            m_numberOfStaves = number;
+        }
+    }
 }

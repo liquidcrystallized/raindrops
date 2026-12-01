@@ -38,4 +38,33 @@ TEST_CASE("Measure add a note")
     CHECK( measure.getNotes().front().getPitchMidiKey() == 60 );
 }
 
+TEST_CASE("Measure staff number default 1")
+{
+    raindrops::Measure measure;
+
+    int expectedNumberOfStaves { 1 };
+
+    CHECK( measure.getNumberOfStaves() == expectedNumberOfStaves );
+}
+
+TEST_CASE("Measure staff number get/set")
+{
+    raindrops::Measure measure;
+
+    int expectedNumberOfStaves { 2 };
+    measure.setNumberOfStaves(2);
+
+    CHECK( measure.getNumberOfStaves() == expectedNumberOfStaves );
+}
+
+TEST_CASE("Measure staff number invalid value")
+{
+    raindrops::Measure measure;
+
+    int expectedNumberOfStaves { 1 };
+    measure.setNumberOfStaves(-100);
+
+    CHECK( measure.getNumberOfStaves() == expectedNumberOfStaves );
+}
+
 TEST_SUITE_END();

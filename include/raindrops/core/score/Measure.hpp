@@ -20,8 +20,13 @@ namespace raindrops
         [[nodiscard]] const std::vector<Note>& getNotes() const;
         void addNote(const Note& note);
 
+        // https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/staves/
+        [[nodiscard]] int getNumberOfStaves() const;
+        void setNumberOfStaves(int number);
+
     private:
         int m_measureNumber {};
+        int m_numberOfStaves { 1 }; // MusicXML 4.0 docs indicate if absent, 1 is assumed.
         std::vector<Note> m_notes {};
     };
 }
