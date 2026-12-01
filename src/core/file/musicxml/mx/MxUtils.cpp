@@ -63,6 +63,7 @@ namespace raindrops::MxUtils
     {
         Measure measure;
         measure.setMeasureNumber(index + 1);
+        measure.setNumberOfStaves(static_cast<int>(mxMeasure.staves.size()));
 
         for (const auto& staff : mxMeasure.staves)
         {

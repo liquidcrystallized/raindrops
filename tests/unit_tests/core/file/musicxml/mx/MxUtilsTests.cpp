@@ -156,7 +156,7 @@ TEST_CASE("convertFromMxMeasure - Basic Conversion")
 
     raindrops::Measure measure = raindrops::MxUtils::convertFromMxMeasure(mxMeasure, index);
 
-    CHECK(measure.getMeasureNumber() == 1);
+    CHECK( measure.getMeasureNumber() == 1 );
 }
 
 
@@ -167,7 +167,22 @@ TEST_CASE("convertFromMxMeasure - Measure Numbering")
 
     raindrops::Measure measure = raindrops::MxUtils::convertFromMxMeasure(mxMeasure, index);
 
-    CHECK(measure.getMeasureNumber() == 6);
+    CHECK( measure.getMeasureNumber() == 6 );
+}
+
+TEST_CASE("convertFromMxMeasure - Number of staves")
+{
+    mx::api::MeasureData mxMeasure;
+    mx::api::StaffData staff1;
+    mx::api::StaffData staff2;
+    mx::api::StaffData staff3;
+    mxMeasure.staves.push_back(staff1);
+    mxMeasure.staves.push_back(staff2);
+    mxMeasure.staves.push_back(staff3);
+
+    raindrops::Measure measure = raindrops::MxUtils::convertFromMxMeasure(mxMeasure, 0);
+
+    CHECK( measure.getNumberOfStaves() == 3 );
 }
 
 TEST_SUITE_END;
