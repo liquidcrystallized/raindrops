@@ -1,5 +1,5 @@
-#ifndef RAINDROPS_STAFF_HPP
-#define RAINDROPS_STAFF_HPP
+#ifndef RAINDROPS_GRANDSTAFF_HPP
+#define RAINDROPS_GRANDSTAFF_HPP
 
 #include "StaffLine.hpp"
 #include <vector>
@@ -7,11 +7,11 @@
 namespace raindrops
 {
     /**
-     * @brief A musical staff.
+     * @brief Represents a grand staff (2 staves).
      */
-    class Staff {
+    class GrandStaff {
     public:
-        explicit Staff();
+        explicit GrandStaff();
 
         [[nodiscard]] StaffLine& getLine(std::size_t lineNumber);
         [[nodiscard]] const StaffLine& getLine(std::size_t lineNumber) const;
@@ -27,4 +27,4 @@ namespace raindrops
 }
 
 
-#endif //RAINDROPS_STAFF_HPP
+#endif //RAINDROPS_GRANDSTAFF_HPP

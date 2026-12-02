@@ -1,8 +1,8 @@
-#include "Staff.hpp"
+#include "GrandStaff.hpp"
 
 namespace raindrops
 {
-    Staff::Staff()
+    GrandStaff::GrandStaff()
     {
         m_staffLines.reserve(16);
 
@@ -18,27 +18,27 @@ namespace raindrops
         }
     }
 
-    StaffLine& Staff::getLine(const std::size_t lineNumber)
+    StaffLine& GrandStaff::getLine(const std::size_t lineNumber)
     {
         return m_staffLines[lineNumber];
     }
 
-    const StaffLine& Staff::getLine(const std::size_t lineNumber) const
+    const StaffLine& GrandStaff::getLine(const std::size_t lineNumber) const
     {
         return m_staffLines[lineNumber];
     }
 
-    std::vector<StaffLine>& Staff::getLines()
+    std::vector<StaffLine>& GrandStaff::getLines()
     {
         return m_staffLines;
     }
 
-    const std::vector<StaffLine>& Staff::getLines() const
+    const std::vector<StaffLine>& GrandStaff::getLines() const
     {
         return m_staffLines;
     }
 
-    int Staff::getNumberOfLines() const
+    int GrandStaff::getNumberOfLines() const
     {
         return static_cast<int>(m_staffLines.size());
     }

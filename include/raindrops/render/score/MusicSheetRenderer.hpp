@@ -4,8 +4,8 @@
 #include "IGraphics.hpp"
 #include "ApplicationConfig.hpp"
 #include "Conductor.hpp"
+#include "GrandStaff.hpp"
 #include "MusicSheet.hpp"
-#include "Staff.hpp"
 
 namespace raindrops
 {
@@ -19,7 +19,7 @@ namespace raindrops
         IGraphics& m_renderer;
         const ApplicationConfig& m_config;
 
-        Staff m_staff {};
+        GrandStaff m_grandStaff {};
 
         float m_measureWidth {};
         float m_noteWidth {};

@@ -30,7 +30,7 @@ namespace raindrops
 
     void MusicSheetRenderer::drawStaffLines() const
     {
-        for (StaffLine staffLine : m_staff.getLines())
+        for (StaffLine staffLine : m_grandStaff.getLines())
         {
             if (staffLine.isVisible())
             {
@@ -49,12 +49,12 @@ namespace raindrops
         //TODO: Move text drawing somewhere else.
         m_renderer.drawText(measureNumber, positionX, 0, 12, Colour::grey);
 
-        m_renderer.drawLine(positionX, static_cast<float>(m_staff.getLine(0).getPositionY()),
-                            positionX, static_cast<float>(m_staff.getLine(4).getPositionY()),
+        m_renderer.drawLine(positionX, static_cast<float>(m_grandStaff.getLine(0).getPositionY()),
+                            positionX, static_cast<float>(m_grandStaff.getLine(4).getPositionY()),
                             m_staffLineThickness, Colour::black);
 
-        m_renderer.drawLine(positionX, static_cast<float>(m_staff.getLine(11).getPositionY()),
-                            positionX, static_cast<float>(m_staff.getLine(15).getPositionY()),
+        m_renderer.drawLine(positionX, static_cast<float>(m_grandStaff.getLine(11).getPositionY()),
+                            positionX, static_cast<float>(m_grandStaff.getLine(15).getPositionY()),
                             m_staffLineThickness, Colour::black);
 
         //TODO: Make offset based on duration (e.g., 8th note, quarter etc). Sequential for testing for now.
@@ -83,13 +83,13 @@ namespace raindrops
         // This mess is to try and position all the staff lines within window bounds + additional whitespace buffer.
         const float buffer { static_cast<float>(m_renderer.getWindowHeight()) * m_staffLineBufferRatio };
         const float staffLineDrawArea { static_cast<float>(m_renderer.getWindowHeight()) - 2.0f * buffer };
-        const float staffLineSpacing = staffLineDrawArea / (static_cast<float>(m_staff.getNumberOfLines()) + 1);
+        const float staffLineSpacing = staffLineDrawArea / (static_cast<float>(m_grandStaff.getNumberOfLines()) + 1);
         m_staffLineThickness = static_cast<float>(m_renderer.getWindowHeight()) * m_staffLineThicknessScaleFactor;
 
-        for (int i = 0; i < m_staff.getNumberOfLines(); i++)
+        for (int i = 0; i < m_grandStaff.getNumberOfLines(); i++)
         {
             const float linePositionY { buffer + staffLineSpacing * static_cast<float>(i + 1) - m_staffLineThickness / 2.0f };
-            m_staff.getLine(i).setPositionY(static_cast<int>(linePositionY));
+            m_grandStaff.getLine(i).setPositionY(static_cast<int>(linePositionY));
         }
 
         m_measureWidth = m_noteWidth * 8.0f; //TODO: Assuming ~8 notes per measure, do something else maybe.

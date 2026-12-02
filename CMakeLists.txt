@@ -47,12 +47,12 @@ set(RAINDROPS_HEADERS
         include/raindrops/core/file/musicxml/IMusicXmlReader.hpp
         include/raindrops/core/file/musicxml/MusicXmlReader.hpp
         include/raindrops/core/math/Vector2.hpp
+        include/raindrops/core/score/GrandStaff.hpp
         include/raindrops/core/score/Measure.hpp
         include/raindrops/core/score/Mode.hpp
         include/raindrops/core/score/MusicSheet.hpp
         include/raindrops/core/score/Note.hpp
         include/raindrops/core/score/ScoreFactory.hpp
-        include/raindrops/core/score/Staff.hpp
         include/raindrops/core/score/StaffLine.hpp
         include/raindrops/core/timing/Timer.hpp
         include/raindrops/input/IKeyboardInput.hpp
@@ -90,11 +90,11 @@ set(RAINDROPS_SOURCES
         src/core/file/musicxml/mx/MxUtils.cpp
         src/core/file/musicxml/MusicXmlReader.cpp
         src/core/math/Vector2.cpp
+        src/core/score/GrandStaff.cpp
         src/core/score/Measure.cpp
         src/core/score/MusicSheet.cpp
         src/core/score/Note.cpp
         src/core/score/ScoreFactory.cpp
-        src/core/score/Staff.cpp
         src/core/score/StaffLine.cpp
         src/core/timing/Timer.cpp
         src/input/InputMapper.cpp
@@ -167,12 +167,12 @@ set(RAINDROPS_UNIT_TESTS_SOURCES
         tests/unit_tests/core/file/musicxml/mx/MxUtilsTests.cpp
         tests/unit_tests/core/file/musicxml/MusicXmlReaderTests.cpp
         tests/unit_tests/core/math/Vector2Tests.cpp
+        tests/unit_tests/core/score/GrandStaffTests.cpp
         tests/unit_tests/core/score/MeasureTests.cpp
         tests/unit_tests/core/score/ModeTests.cpp
         tests/unit_tests/core/score/NoteTests.cpp
         tests/unit_tests/core/score/MusicSheetTests.cpp
         tests/unit_tests/core/score/ScoreFactoryTests.cpp
-        tests/unit_tests/core/score/StaffTests.cpp
         tests/unit_tests/core/score/StaffLineTests.cpp
         tests/unit_tests/input/InputMapperTests.cpp
         tests/unit_tests/midi/MidiDeviceTests.cpp
