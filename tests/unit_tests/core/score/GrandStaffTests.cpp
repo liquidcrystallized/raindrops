@@ -11,6 +11,27 @@ TEST_CASE("GrandStaff constructor creates correct number of lines")
     CHECK( grandStaff.getNumberOfLines() == 16 );
 }
 
+TEST_CASE("GrandStaff constructor correct default number of staves")
+{
+    raindrops::GrandStaff grandStaff {};
+
+    CHECK( grandStaff.getNumberOfStaves() == 1 );
+}
+
+TEST_CASE("GrandStaff constructor clamping")
+{
+    SUBCASE("Below 0")
+    {
+        raindrops::GrandStaff grandStaff { -10 };
+        CHECK( grandStaff.getNumberOfStaves() == 1 );
+    }
+    SUBCASE("Above 2")
+    {
+        raindrops::GrandStaff grandStaff { 10 };
+        CHECK( grandStaff.getNumberOfStaves() == 2 );
+    }
+}
+
 TEST_CASE("GrandStaff constructor visible treble and bass clefs")
 {
     raindrops::GrandStaff grandStaff {};

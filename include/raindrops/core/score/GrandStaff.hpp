@@ -11,7 +11,9 @@ namespace raindrops
      */
     class GrandStaff {
     public:
-        explicit GrandStaff();
+        // https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/staves/
+        // Value of 1 is assumed for num staves if absent/not defined.
+        explicit GrandStaff(int numberOfStaves = 1);
 
         [[nodiscard]] StaffLine& getLine(std::size_t lineNumber);
         [[nodiscard]] const StaffLine& getLine(std::size_t lineNumber) const;
@@ -19,9 +21,11 @@ namespace raindrops
         [[nodiscard]] std::vector<StaffLine>& getLines();
         [[nodiscard]] const std::vector<StaffLine>& getLines() const;
 
+        [[nodiscard]] int getNumberOfStaves() const;
         [[nodiscard]] int getNumberOfLines() const;
 
     private:
+        int m_numberOfStaves {};
         std::vector<StaffLine> m_staffLines;
     };
 }

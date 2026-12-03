@@ -1,9 +1,13 @@
 #include "GrandStaff.hpp"
+#include <algorithm>
+#include <limits>
 
 namespace raindrops
 {
-    GrandStaff::GrandStaff()
+    GrandStaff::GrandStaff(const int numberOfStaves)
     {
+        m_numberOfStaves = std::clamp(numberOfStaves, 1, 2);
+
         m_staffLines.reserve(16);
 
         // There are technically lines between the treble and bass clef on an actual music sheet.
@@ -36,6 +40,11 @@ namespace raindrops
     const std::vector<StaffLine>& GrandStaff::getLines() const
     {
         return m_staffLines;
+    }
+
+    int GrandStaff::getNumberOfStaves() const
+    {
+        return m_numberOfStaves;
     }
 
     int GrandStaff::getNumberOfLines() const
